@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { CATEGORIES, initials, short, type Category, type StoryCard } from "@/lib/stories";
+import { CATEGORIES, short, type Category, type StoryCard } from "@/lib/stories";
+import Avatar from "./Avatar";
 import { Search } from "./Icons";
 
 type Sort = "mrr" | "start" | "age" | "new";
@@ -58,7 +59,7 @@ export default function Directory({ stories }: { stories: StoryCard[] }) {
       <div className="list">
         {list.map((s) => (
           <Link key={s.slug} href={`/stories/${s.slug}`} className="item">
-            <span className="av" style={{ background: s.color }}>{initials(s.name)}</span>
+            <Avatar s={s} />
             <div>
               <h3>{s.title}</h3>
               <p>{s.name}, {s.age} · {s.city}</p>

@@ -1,24 +1,17 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { supabaseBrowser } from "@/lib/supabase/client";
+import { useSignedIn } from "@/lib/useSignedIn";
 
 // Client-side so every content page can stay statically rendered for SEO.
+// The header button is secondary: each screen keeps one primary action.
 export default function AuthLink() {
-  const [signedIn, setSignedIn] = useState<boolean | null>(null);
-  useEffect(() => {
-    const sb = supabaseBrowser();
-    if (!sb) return setSignedIn(false);
-    sb.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
-    const { data } = sb.auth.onAuthStateChange((_e, s) => setSignedIn(!!s));
-    return () => data.subscription.unsubscribe();
-  }, []);
+  const signedIn = useSignedIn();
   return signedIn ? (
     <Link className="btn ghost sm" href="/account">Account</Link>
   ) : (
     <>
       <Link className="btn text sm login" href="/login">Log in</Link>
-      <Link className="btn acc sm" href="/pricing">Get blueprints</Link>
+      <Link className="btn ghost sm head-cta" href="/pricing">Get blueprints</Link>
     </>
   );
 }

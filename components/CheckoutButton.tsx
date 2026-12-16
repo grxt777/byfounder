@@ -3,6 +3,7 @@ import { initializePaddle, type Paddle } from "@paddle/paddle-js";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { PlanKey } from "@/lib/site";
+import NewsletterForm from "./NewsletterForm";
 
 const TOKEN = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || "";
 const ENV = process.env.NEXT_PUBLIC_PADDLE_ENV === "production" ? "production" : "sandbox";
@@ -27,12 +28,16 @@ export default function CheckoutButton({ plan, priceId, email, userId, primary }
   const cls = `btn lg block${primary ? " acc" : " ghost"}`;
   const label = plan === "year" ? "Get yearly" : "Get monthly";
 
+  // Until Paddle is connected, collect the email right here instead of sending
+  // a ready-to-buy visitor back to the home page.
   if (!configured)
-    return (
-      <div style={{ display: "grid", gap: 8 }}>
-        <button className={cls} onClick={() => setSoon(true)}>{label}</button>
-        {soon && <p className="note" role="status" style={{ margin: 0 }}>Checkout opens soon. Leave your email on the home page and we&rsquo;ll tell you first.</p>}
+    return soon ? (
+      <div className="waitlist">
+        <p className="note" role="status" style={{ margin: 0 }}>Checkout opens soon. Leave your email and we&rsquo;ll tell you first.</p>
+        <NewsletterForm source="pricing" label="Notify me" autoFocus />
       </div>
+    ) : (
+      <button className={cls} onClick={() => setSoon(true)}>{label}</button>
     );
   if (!userId) return <button className={cls} onClick={() => router.push("/login?next=/pricing")}>{label}</button>;
 
