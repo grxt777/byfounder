@@ -19,7 +19,7 @@ export default function CountUp({ value, kind = "int", duration = 1200 }: { valu
       io.disconnect();
       const t0 = performance.now();
       const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / duration);
+        const p = Math.min(1, Math.max(0, (t - t0) / duration));
         const eased = 1 - Math.pow(1 - p, 3);
         setShown(p < 1 ? value * eased : value);
         if (p < 1) raf = requestAnimationFrame(tick);
