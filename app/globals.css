@@ -148,6 +148,7 @@ label { font-weight: 500; font-size: 14px; display: grid; gap: 8px; }
 .sheet a:hover { background: var(--soft); }
 .sheet .btn { margin-top: 8px; opacity: 1; transform: none; }
 .sheet hr { border: 0; height: 1px; background: var(--line); margin: 6px 8px; }
+.menu-open .top { z-index: 42; }
 .menu-open .scrim { opacity: 1; visibility: visible; transition: opacity .25s var(--ease); }
 .menu-open .sheet { opacity: 1; visibility: visible; transform: none; transition: opacity .22s var(--ease), transform .28s var(--ease); }
 .menu-open .sheet a { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 30ms + 40ms); }
@@ -197,7 +198,7 @@ a.feat:hover { transform: translateY(-3px); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .stats div { padding: 22px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); }
 .stats b { display: block; font-size: clamp(28px, 3.2vw, 40px); font-weight: 500; line-height: 1.1; margin-bottom: 6px; }
-.stats span { color: var(--mute); font-size: 14px; }
+.stats div > span { color: var(--mute); font-size: 14px; }
 
 /* directory */
 .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 10px; margin-bottom: 14px; }
