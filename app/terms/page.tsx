@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of service", alternates: { can
 export default function Terms() {
   return (
     <Legal title="Terms of service">
-      <p>These terms govern your use of byfounder.io, operated by {LEGAL_ENTITY}. By using the site you agree to them.</p>
+      <p>These terms govern your use of byfounder.app, operated by {LEGAL_ENTITY}. By using the site you agree to them.</p>
       <h2>Service</h2>
       <p>ByFounder publishes free founder stories and paid blueprints (guides, templates and access to a members community). Stories describe what individual founders did; results vary and nothing on the site is financial, legal or investment advice.</p>
       <h2>Membership and billing</h2>

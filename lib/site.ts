@@ -1,6 +1,6 @@
 export const SITE = {
   name: "ByFounder",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://byfounder.io").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://byfounder.app").replace(/\/$/, ""),
   description:
     "Real numbers from founders aged 18–26 making $3k–$50k a month with micro-SaaS, AI tools and mobile apps. Free stories, paid step-by-step blueprints.",
   x: "@byfounder",
@@ -20,4 +20,4 @@ export const PACKAGES = [
 ] as const;
 
 export const LEGAL_ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY || "ByFounder";
-export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@byfounder.io";
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@byfounder.app";
