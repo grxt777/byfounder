@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { useI18n } from "./I18n";
 import { useEffect, useState } from "react";
 
 // After checkout, Paddle confirms the payment to our webhook a few seconds
@@ -7,6 +8,7 @@ import { useEffect, useState } from "react";
 // member never has to refresh by hand. The page re-renders as a member once
 // the webhook has run, which unmounts this component.
 export default function MembershipPoller() {
+  const { poller } = useI18n().t;
   const router = useRouter();
   const [tries, setTries] = useState(0);
   const giveUp = tries >= 30;
@@ -16,8 +18,8 @@ export default function MembershipPoller() {
     return () => clearTimeout(t);
   }, [tries, giveUp, router]);
   return giveUp ? (
-    <p className="ok" role="status">Payment received. Paddle is taking longer than usual to confirm it. Refresh this page in a minute, or write to support if it still shows Free reader.</p>
+    <p className="ok" role="status">{poller.slow}</p>
   ) : (
-    <p className="ok" role="status"><span className="spin" aria-hidden="true" />Payment received. Turning on your membership, this usually takes under a minute.</p>
+    <p className="ok" role="status"><span className="spin" aria-hidden="true" />{poller.wait}</p>
   );
 }

@@ -1,12 +1,13 @@
 "use client";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSignedIn } from "@/lib/useSignedIn";
+import { LLink as Link, useI18n } from "./I18n";
 import { Menu } from "./Icons";
 
 export default function MobileMenu({ links }: { links: readonly (readonly [string, string])[] }) {
+  const { nav } = useI18n().t;
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const path = usePathname();
@@ -26,7 +27,7 @@ export default function MobileMenu({ links }: { links: readonly (readonly [strin
 
   return (
     <>
-      <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="menu-btn" aria-label={open ? nav.close : nav.open} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
         <Menu size={18} />
       </button>
       {/* Portal: the sticky header uses backdrop-filter, which would trap fixed children inside it. */}
@@ -37,11 +38,11 @@ export default function MobileMenu({ links }: { links: readonly (readonly [strin
             {links.map(([h, l], i) => <Link key={h} href={h} onClick={close} style={{ ["--i" as string]: i }}>{l}</Link>)}
             <hr />
             {signedIn ? (
-              <Link href="/account" onClick={close} style={{ ["--i" as string]: links.length }}>Account</Link>
+              <Link href="/account" onClick={close} style={{ ["--i" as string]: links.length }}>{nav.account}</Link>
             ) : (
               <>
-                <Link href="/login" onClick={close} style={{ ["--i" as string]: links.length }}>Log in</Link>
-                <Link className="btn acc block" href="/pricing" onClick={close}>Get blueprints</Link>
+                <Link href="/login" onClick={close} style={{ ["--i" as string]: links.length }}>{nav.login}</Link>
+                <Link className="btn acc block" href="/pricing" onClick={close}>{nav.cta}</Link>
               </>
             )}
           </nav>

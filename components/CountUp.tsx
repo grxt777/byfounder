@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { justSwitchedLang } from "@/lib/lang-switch";
 import { short, usd } from "@/lib/stories";
 
 type Kind = "usd" | "short" | "int";
@@ -12,7 +13,7 @@ export default function CountUp({ value, kind = "int", duration = 1200 }: { valu
   const [shown, setShown] = useState(value);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    if (!el || justSwitchedLang() || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;

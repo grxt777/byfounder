@@ -2,25 +2,29 @@
 import { useActionState } from "react";
 import { requestSponsor, submitStory, type FormState } from "@/app/actions";
 import { CATEGORIES } from "@/lib/stories";
+import { useI18n } from "./I18n";
 import { PACKAGES } from "@/lib/site";
 
 export function SponsorForm() {
   const [st, act, pending] = useActionState<FormState, FormData>(requestSponsor, {});
+  const { lang, t } = useI18n();
+  const f = t.sponsorForm;
   if (st.ok) return <p className="ok">{st.ok}</p>;
   return (
     <form className="form form-card" action={act}>
-      <div><h3>Book a slot</h3><p className="note" style={{ margin: 0 }}>We reply within one business day.</p></div>
+      <input type="hidden" name="lang" value={lang} />
+      <div><h3>{f.title}</h3><p className="note" style={{ margin: 0 }}>{f.note}</p></div>
       <div className="two">
-        <label>Company<input id="sp-company" name="company" required maxLength={120} /></label>
-        <label>Website<input id="sp-site" name="site" type="url" placeholder="https://" /></label>
+        <label>{f.company}<input id="sp-company" name="company" required maxLength={120} /></label>
+        <label>{f.site}<input id="sp-site" name="site" type="url" placeholder="https://" /></label>
       </div>
-      <label>Work email<input id="sp-email" name="email" type="email" required /></label>
-      <label>Package
-        <select id="sp-package" name="package">{PACKAGES.map(([n, p]) => <option key={n}>{`${n} · ${p}`}</option>)}</select>
+      <label>{f.email}<input id="sp-email" name="email" type="email" required /></label>
+      <label>{f.package}
+        <select id="sp-package" name="package">{PACKAGES.map(([n, p], i) => <option key={n} value={`${n} · ${p}`}>{`${t.packages[i][0]} · ${p}`}</option>)}</select>
       </label>
-      <label>What do you want builders to try?<textarea id="sp-message" name="message" rows={3} maxLength={2000} /></label>
+      <label>{f.message}<textarea id="sp-message" name="message" rows={3} maxLength={2000} /></label>
       <input name="hp" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button className="btn acc lg block" disabled={pending}>{pending ? "Sending…" : "Send request"}</button>
+      <button className="btn acc lg block" disabled={pending}>{pending ? t.sending : f.submit}</button>
       {st.error && <p className="err" role="alert">{st.error}</p>}
     </form>
   );
@@ -28,26 +32,29 @@ export function SponsorForm() {
 
 export function SubmitForm() {
   const [st, act, pending] = useActionState<FormState, FormData>(submitStory, {});
+  const { lang, t } = useI18n();
+  const f = t.submitForm;
   if (st.ok) return <p className="ok">{st.ok}</p>;
   return (
     <form className="form form-card" action={act}>
-      <div><h3>Tell us about it</h3><p className="note" style={{ margin: 0 }}>Takes about 5 minutes.</p></div>
+      <input type="hidden" name="lang" value={lang} />
+      <div><h3>{f.title}</h3><p className="note" style={{ margin: 0 }}>{f.note}</p></div>
       <div className="two">
-        <label>Name<input id="f-name" name="name" required maxLength={120} /></label>
-        <label>Age<input id="f-age" name="age" type="number" min={18} max={26} required /></label>
+        <label>{f.name}<input id="f-name" name="name" required maxLength={120} /></label>
+        <label>{f.age}<input id="f-age" name="age" type="number" min={18} max={26} required /></label>
       </div>
-      <label>What did you build?<input id="f-what" name="what" required maxLength={300} placeholder="One sentence" /></label>
+      <label>{f.what}<input id="f-what" name="what" required maxLength={300} placeholder={f.whatHint} /></label>
       <div className="two">
-        <label>Type
-          <select id="f-category" name="category">{[...CATEGORIES, "Other"].map((c) => <option key={c}>{c}</option>)}</select>
+        <label>{f.type}
+          <select id="f-category" name="category">{([...CATEGORIES, "Other"] as const).map((c) => <option key={c} value={c}>{t.categories[c]}</option>)}</select>
         </label>
-        <label>Monthly revenue (USD)<input id="f-mrr" name="mrr" type="number" min={0} required /></label>
+        <label>{f.mrr}<input id="f-mrr" name="mrr" type="number" min={0} required /></label>
       </div>
-      <label>Stack<input id="f-stack" name="stack" maxLength={300} placeholder="Next.js, Supabase, Paddle" /></label>
-      <label>Where did the first 10 customers come from?<textarea id="f-channel" name="channel" rows={3} maxLength={2000} /></label>
-      <label>Email or X handle<input id="f-contact" name="contact" required maxLength={200} /></label>
+      <label>{f.stack}<input id="f-stack" name="stack" maxLength={300} placeholder="Next.js, Supabase, Paddle" /></label>
+      <label>{f.channel}<textarea id="f-channel" name="channel" rows={3} maxLength={2000} /></label>
+      <label>{f.contact}<input id="f-contact" name="contact" required maxLength={200} /></label>
       <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button className="btn acc lg block" disabled={pending}>{pending ? "Sending…" : "Submit story"}</button>
+      <button className="btn acc lg block" disabled={pending}>{pending ? t.sending : f.submit}</button>
       {st.error && <p className="err" role="alert">{st.error}</p>}
     </form>
   );

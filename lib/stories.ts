@@ -1,5 +1,5 @@
 // Sample stories for development. Replace with real, verified founder data
-// (or move to a Supabase "stories" table) before launch.
+// (or move to a Supabase "stories" table) before launch. Russian text: stories.ru.ts.
 
 export type Category = "Micro-SaaS" | "AI wrapper" | "Mobile app";
 
@@ -36,7 +36,6 @@ export type Story = {
 export type StoryCard = Omit<Story, "blueprint" | "story" | "costs">;
 
 export const CATEGORIES: Category[] = ["Micro-SaaS", "AI wrapper", "Mobile app"];
-export const MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export const STORIES: Story[] = [
   {
@@ -192,8 +191,6 @@ export const STORIES: Story[] = [
     },
   },
 ];
-
-export const getStory = (slug: string) => STORIES.find((s) => s.slug === slug);
 
 export const toCard = ({ blueprint, story, costs, ...card }: Story): StoryCard => card;
 

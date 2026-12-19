@@ -6,16 +6,16 @@ const supabaseWs = supabase.replace(/^https:/, "wss:");
 
 // Paddle.js loads from cdn.paddle.com and opens checkout in a frame on
 // buy.paddle.com / sandbox-buy.paddle.com. vercel.live is the toolbar Vercel
-// adds to preview deployments.
+// adds to preview deployments. cloudflareinsights.com is Cloudflare Web Analytics.
 const csp = [
   "default-src 'self'",
   // Next.js inlines small scripts for hydration and the JSON-LD blocks.
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://cdn.paddle.com https://public.profitwell.com https://vercel.live`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://cdn.paddle.com https://public.profitwell.com https://static.cloudflareinsights.com https://vercel.live`,
   "style-src 'self' 'unsafe-inline' https://cdn.paddle.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' ${supabase} ${supabaseWs} https://*.paddle.com https://*.profitwell.com https://vercel.live wss://ws-us3.pusher.com`.replace(/\s+/g, " ").trim(),
+  `connect-src 'self' ${supabase} ${supabaseWs} https://*.paddle.com https://*.profitwell.com https://cloudflareinsights.com https://vercel.live wss://ws-us3.pusher.com`.replace(/\s+/g, " ").trim(),
   "frame-src https://buy.paddle.com https://sandbox-buy.paddle.com https://vercel.live",
   "frame-ancestors 'none'",
   "base-uri 'self'",
