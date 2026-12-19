@@ -6,7 +6,7 @@ export const Arrow = ({ size }: P) => <svg {...s(size)} className="arr"><path d=
 export const Check = ({ size }: P) => <svg {...s(size)}><path d="M20 6 9 17l-5-5" /></svg>;
 export const Search = ({ size }: P) => <svg {...s(size)}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
 export const Lock = ({ size }: P) => <svg {...s(size)}><rect x="4" y="11" width="16" height="10" rx="3" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
-export const Menu = ({ size }: P) => <svg {...s(size)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>;
+export const Menu = ({ size }: P) => <svg {...s(size)}><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>;
 export const Up = ({ size = 12 }: P) => <svg {...s(size)}><path d="M7 17 17 7M9 7h8v8" /></svg>;
 export const Map = ({ size }: P) => <svg {...s(size)}><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" /><path d="M9 4v14M15 6v14" /></svg>;
 export const File = ({ size }: P) => <svg {...s(size)}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>;

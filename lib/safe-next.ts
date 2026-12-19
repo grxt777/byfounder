@@ -8,7 +8,10 @@ export function safeNext(next: string | null | undefined, fallback = "/account")
   try {
     const url = new URL(next, BASE);
     if (url.origin !== BASE) return fallback;
-    return url.pathname + url.search + url.hash;
+    // Dot segments can collapse into a leading "//" ("/.//evil.com" -> "//evil.com"),
+    // so check where the normalized path would lead as well.
+    const path = url.pathname + url.search + url.hash;
+    return new URL(path, BASE).origin === BASE ? path : fallback;
   } catch {
     return fallback;
   }
