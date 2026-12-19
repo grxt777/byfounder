@@ -40,7 +40,7 @@ export const MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export const STORIES: Story[] = [
   {
-    slug: "ai-cold-email-shopify", name: "Maya R.", age: 21, color: "#f26625", category: "AI wrapper",
+    slug: "ai-cold-email-shopify", name: "Maya R.", age: 21, color: "#4f46e5", category: "AI wrapper",
     title: "An AI cold-email writer for Shopify stores", city: "Austin, TX", mrr: 14200,
     months: [900, 2100, 3800, 6400, 9900, 14200], startCost: 340, monthsTo1k: 2, team: "Solo",
     stack: ["Next.js", "Supabase", "OpenAI API", "Paddle", "Resend"], channel: "Build-in-public threads on X",
@@ -97,7 +97,7 @@ export const STORIES: Story[] = [
     },
   },
   {
-    slug: "ai-headshots-realtors", name: "Aisha K.", age: 22, color: "#c2410c", category: "AI wrapper",
+    slug: "ai-headshots-realtors", name: "Aisha K.", age: 22, color: "#0f766e", category: "AI wrapper",
     title: "AI headshots for real estate agents", city: "Atlanta, GA", mrr: 48500,
     months: [2600, 9400, 18200, 27900, 39000, 48500], startCost: 450, monthsTo1k: 1, team: "2 cofounders",
     stack: ["Python", "Replicate", "Vercel", "Zapier"], channel: "Realtor Facebook groups",

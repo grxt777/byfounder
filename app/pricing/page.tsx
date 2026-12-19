@@ -49,7 +49,7 @@ export default async function Pricing() {
               const best = k === "year";
               return (
                 <div key={k} className={`plan${best ? " best glow" : ""}`}>
-                  <div className="plan-h"><b>{p.label}</b>{best && <span className="tag hot">Save 57%</span>}</div>
+                  <div className="plan-h"><b>{p.label}</b>{best && <span className="tag spark">Save 57%</span>}</div>
                   <div>
                     <div className="price num">${p.price}<small>/{p.per}</small></div>
                     <p className="note" style={{ margin: "8px 0 0" }}>{best ? "$12.42 a month, billed yearly" : "Billed monthly"}</p>

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import AuthLink from "@/components/AuthLink";
+import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
 import Reveal from "@/components/Reveal";
 import "./globals.css";
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#090a0f" },
   ],
 };
 
@@ -47,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <header className="top">
           <div className="wrap bar">
-            <Link href="/" className="logo"><span className="mark">B</span>ByFounder</Link>
+            <Link href="/" className="logo"><Logo size={34} />ByFounder</Link>
             <nav className="nav" aria-label="Main">
               {NAV.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
             </nav>
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <div className="foot">
               <div>
-                <Link href="/" className="logo"><span className="mark">B</span>ByFounder</Link>
+                <Link href="/" className="logo"><Logo size={34} />ByFounder</Link>
                 <p className="note" style={{ marginTop: 14, maxWidth: 300 }}>Real revenue, real stacks, real first customers. Stories from founders aged 18–26.</p>
               </div>
               <div>

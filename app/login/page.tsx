@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Logo from "@/components/Logo";
 import LoginForm from "@/components/LoginForm";
 import { safeNext } from "@/lib/safe-next";
 
@@ -12,7 +13,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <div className="wrap">
         <div className="auth">
           <div className="center" style={{ marginBottom: 28 }}>
-            <span className="mark" style={{ width: 44, height: 44, borderRadius: 14, fontSize: 20, margin: "0 auto 20px" }}>B</span>
+            <div style={{ marginBottom: 12 }}><Logo size={64} /></div>
             <h1 style={{ fontSize: 34 }}>Welcome to ByFounder</h1>
             <p className="muted" style={{ margin: 0 }}>Log in or create an account. No password needed.</p>
           </div>

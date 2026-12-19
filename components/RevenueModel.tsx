@@ -10,7 +10,7 @@ export default function RevenueModel() {
     ["Monthly members", v.members * (1 - y) * 29, "var(--ink)"],
     ["Yearly members", (v.members * y * 149) / 12, "#8a8a8a"],
     ["Sponsors", v.sponsors * v.deal, "var(--acc)"],
-    ["Affiliate", v.affiliate, "#1d9bf0"],
+    ["Affiliate", v.affiliate, "#0b7f8f"],
   ] as const;
   const total = parts.reduce((a, p) => a + p[1], 0);
 
