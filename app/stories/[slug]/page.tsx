@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import RevenueBars from "@/components/RevenueBars";
 import { Arrow, Lock, Up } from "@/components/Icons";
-import { STORIES, getStory, initials, short, toCard, usd } from "@/lib/stories";
+import { STORIES, getStory, short, toCard, usd } from "@/lib/stories";
+import Avatar from "@/components/Avatar";
 import { SITE } from "@/lib/site";
 import { getViewer } from "@/lib/viewer";
 
@@ -53,12 +54,17 @@ export default async function StoryPage({ params }: Props) {
           <article>
             <nav className="crumbs" aria-label="Breadcrumb"><Link href="/#stories">Stories</Link><span>/</span><span>{s.category}</span></nav>
             <div className="who" style={{ marginBottom: 20 }}>
-              <span className="av" style={{ background: s.color }}>{initials(s.name)}</span>
+              <Avatar s={s} />
               <div><b>{s.name}, {s.age}</b><div className="note">{s.city} · Published {new Date(s.published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</div></div>
             </div>
             <h1 style={{ fontSize: "clamp(34px,4.6vw,56px)" }}>{s.title} at <em>{short(s.mrr)}/mo</em></h1>
             <p className="lead">{s.hook}</p>
 
+            {s.video && (
+              <figure className="clip">
+                <video src={s.video} poster={s.photo} autoPlay muted loop playsInline preload="metadata" aria-label={`${s.name} talks about ${s.title.toLowerCase()}`} />
+              </figure>
+            )}
             <div className="card feat" style={{ margin: "32px 0 12px" }}>
               <div className="feat-top">
                 <div className="big num">{usd(s.mrr)}<small>/month</small></div>
@@ -102,7 +108,7 @@ export default async function StoryPage({ params }: Props) {
                 <>
                   <p className="muted">{s.blueprint.steps.length} steps, real funnel numbers, {s.blueprint.templates.length} templates and a Discord AMA with {s.name.split(" ")[0]}.</p>
                   {/* Locked content is never sent to non-members: only placeholders render. */}
-                  <ol className="steps locked">
+                  <ol className="steps locked" aria-hidden="true">
                     {s.blueprint.steps.slice(0, 4).map((x, i) => <li key={i}><span>{"█".repeat(Math.min(36, x.length))}</span></li>)}
                   </ol>
                   <div className="row">
@@ -133,7 +139,7 @@ export default async function StoryPage({ params }: Props) {
               <div className="box mini">
                 <b>Get the full blueprint</b>
                 <p className="note" style={{ margin: 0 }}>Steps, templates and funnel for this and every other story.</p>
-                <Link className="btn acc block" href="/pricing">See plans <Arrow size={16} /></Link>
+                <Link className="btn ghost block" href="/pricing">See plans <Arrow size={16} /></Link>
               </div>
             )}
             <p className="note">Sample story for development.</p>
@@ -147,7 +153,7 @@ export default async function StoryPage({ params }: Props) {
           <div className="list">
             {more.map((m) => (
               <Link key={m.slug} href={`/stories/${m.slug}`} className="item">
-                <span className="av" style={{ background: m.color }}>{initials(m.name)}</span>
+                <Avatar s={m} />
                 <div><h3>{m.title}</h3><p>{m.name}, {m.age} · {m.city}</p></div>
                 <div className="mrr"><b className="num">{short(m.mrr)}</b><small>per month</small></div>
               </Link>

@@ -3,7 +3,14 @@
   // Only the settings this app manages; everything else stays as set in the Supabase dashboard.
   "project_id": "byfounder",
   "auth": {
-    "site_url": "http://localhost:3005",
-    "additional_redirect_urls": ["http://localhost:3005/**", "https://byfounder.io/**", "https://*.vercel.app/**"]
+    "site_url": "https://byfounder.app",
+    "additional_redirect_urls": [
+      "http://localhost:3005/**",
+      "https://byfounder.app/**",
+      "https://www.byfounder.app/**",
+      "https://byfounder.vercel.app/**",
+      // Preview deployments of this project only, never all of vercel.app.
+      "https://byfounder-*-grxt777s-projects.vercel.app/**"
+    ]
   }
 }

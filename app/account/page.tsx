@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/viewer";
 import { PLANS } from "@/lib/site";
+import MembershipPoller from "@/components/MembershipPoller";
 
 export const metadata: Metadata = { title: "Account", robots: { index: false } };
 
@@ -16,7 +17,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     <section className="band">
       <div className="wrap" style={{ maxWidth: 720 }}>
         <div className="eyebrow">Account</div><h1 style={{ fontSize: 40 }}>Your account</h1>
-        {welcome && !member && <p className="ok">Payment received. Your membership turns on as soon as Paddle confirms it, usually within a minute. Refresh this page.</p>}
+        {welcome && !member && <MembershipPoller />}
         {welcome && member && <p className="ok">Welcome in. Every blueprint is unlocked.</p>}
         <div className="box" style={{ marginTop: 24 }}>
           <dl className="kv">

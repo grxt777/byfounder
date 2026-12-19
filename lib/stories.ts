@@ -14,6 +14,8 @@ export type Story = {
   name: string;
   age: number;
   color: string;
+  photo?: string; // e.g. "/founders/maya.jpg", square, at least 256px
+  video?: string; // e.g. "/founders/maya.mp4", vertical 9:16, a few seconds, plays muted
   category: Category;
   title: string;
   city: string;
@@ -196,6 +198,8 @@ export const getStory = (slug: string) => STORIES.find((s) => s.slug === slug);
 export const toCard = ({ blueprint, story, costs, ...card }: Story): StoryCard => card;
 
 export const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+// One decimal so the short form never disagrees with the full number
+// ($48,500 -> $48.5k, not $49k).
 export const short = (n: number) =>
-  n >= 1000 ? "$" + (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(".0", "") + "k" : "$" + n;
+  n >= 1000 ? "$" + (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : "$" + Math.round(n);
 export const initials = (n: string) => n.split(" ").map((w) => w[0]).join("");

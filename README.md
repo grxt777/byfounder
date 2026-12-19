@@ -48,7 +48,7 @@ npm run dev
 
 ## 3. Деплой
 
-Vercel: импортируй репозиторий, добавь все переменные из `.env.example`, подключи домен byfounder.io. После деплоя отправь `https://byfounder.io/sitemap.xml` в Google Search Console и Bing Webmaster Tools.
+Vercel: импортируй репозиторий, добавь все переменные из `.env.example`, подключи домен byfounder.app. После деплоя отправь `https://byfounder.app/sitemap.xml` в Google Search Console и Bing Webmaster Tools.
 
 ## Что дальше
 

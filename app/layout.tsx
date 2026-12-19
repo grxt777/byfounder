@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import AuthLink from "@/components/AuthLink";
 import MobileMenu from "@/components/MobileMenu";
+import Reveal from "@/components/Reveal";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main>{children}</main>
+        <Reveal />
         <footer>
           <div className="wrap">
             <div className="foot">

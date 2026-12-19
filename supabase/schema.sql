@@ -19,12 +19,17 @@ drop policy if exists "read own subscription" on public.subscriptions;
 create policy "read own subscription" on public.subscriptions
   for select to authenticated using (auth.uid() = user_id);
 
--- Story submissions from founders. Anyone may insert; nobody may read through the API.
+-- Public form tables (story_submissions, sponsor_requests, newsletter):
+-- RLS is on and there are no policies, so the anon and authenticated keys can
+-- neither read nor write them. The site writes through server actions with the
+-- service-role key (app/actions.ts), after the honeypot and validation run.
+
+-- Story submissions from founders.
 create table if not exists public.story_submissions (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   name text not null check (char_length(name) <= 120),
-  age int check (age between 13 and 40),
+  age int check (age between 18 and 26),
   what text not null check (char_length(what) <= 300),
   category text check (char_length(category) <= 40),
   mrr int check (mrr >= 0),
@@ -35,8 +40,6 @@ create table if not exists public.story_submissions (
 );
 alter table public.story_submissions enable row level security;
 drop policy if exists "anyone can submit" on public.story_submissions;
-create policy "anyone can submit" on public.story_submissions
-  for insert to anon, authenticated with check (true);
 
 -- Sponsor requests.
 create table if not exists public.sponsor_requests (
@@ -50,8 +53,6 @@ create table if not exists public.sponsor_requests (
 );
 alter table public.sponsor_requests enable row level security;
 drop policy if exists "anyone can request" on public.sponsor_requests;
-create policy "anyone can request" on public.sponsor_requests
-  for insert to anon, authenticated with check (true);
 
 -- Newsletter.
 create table if not exists public.newsletter (
@@ -61,5 +62,3 @@ create table if not exists public.newsletter (
 );
 alter table public.newsletter enable row level security;
 drop policy if exists "anyone can subscribe" on public.newsletter;
-create policy "anyone can subscribe" on public.newsletter
-  for insert to anon, authenticated with check (true);
