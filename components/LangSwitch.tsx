@@ -1,57 +1,51 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { LANGS, LANG_COOKIE, stripLang, withLang, type Lang } from "@/lib/i18n";
 import { langSwitch } from "@/lib/lang-switch";
 import { useI18n } from "./I18n";
 
-const FADE = 160; // keep in step with .lang-switching in globals.css
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
-const root = () => document.documentElement.classList;
 const hrefFor = (to: Lang) => withLang(to, stripLang(window.location.pathname)) + window.location.search + window.location.hash;
 
-// Fades the text out, loads the same page in the other language without a
-// reload or a scroll jump, then fades the new text in.
+// Loads the same page in the other language and cross-fades from the old text
+// straight to the new one (View Transitions), so the background never blinks.
+// Browsers without that API swap the text at once. Timing: globals.css.
 export default function LangSwitch() {
   const { lang, t } = useI18n();
   const router = useRouter();
-  const [target, setTarget] = useState<Lang>(lang);
 
-  // Runs when the new language is on the page. The class is put back first,
-  // because React may reset <html> attributes when the layout changes.
+  // The translated page is in place: entrance animations stay finished, and the fade may start.
   useIsoLayoutEffect(() => {
-    setTarget(lang);
-    if (!langSwitch.active) return;
-    root().add("lang-switching");
-    let b = 0;
-    const a = requestAnimationFrame(() => {
-      b = requestAnimationFrame(() => { langSwitch.active = false; root().remove("lang-switching"); });
-    });
-    return () => { cancelAnimationFrame(a); cancelAnimationFrame(b); };
+    if (!langSwitch.done) return;
+    document.documentElement.dataset.still = "";
+    langSwitch.done();
+    langSwitch.done = null;
   }, [lang]);
 
   const go = (to: Lang) => {
-    if (to === target) return;
-    setTarget(to);
+    if (to === lang || langSwitch.done) return;
     document.cookie = `${LANG_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax`;
-    const href = hrefFor(to);
-    router.prefetch(href);
-    langSwitch.active = true;
     langSwitch.at = performance.now();
-    root().add("lang-switching");
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(() => router.push(href, { scroll: false }), still ? 0 : FADE);
-    // Never leave the page invisible if the request fails.
-    setTimeout(() => { langSwitch.active = false; root().remove("lang-switching"); }, 4000);
+    const swap = () => new Promise<void>((resolve) => {
+      langSwitch.done = resolve;
+      router.push(hrefFor(to), { scroll: false });
+      // Never hold the page if the request is slow or fails.
+      setTimeout(() => { if (langSwitch.done === resolve) { langSwitch.done = null; resolve(); } }, 2000);
+    });
+    const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown };
+    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(swap);
+    else void swap();
   };
 
   return (
-    <div className="lang" role="group" aria-label={t.nav.language} data-lang={target}>
+    <div className="lang" role="group" aria-label={t.nav.language} data-lang={lang}>
+      <i className="thumb" aria-hidden="true" />
       {LANGS.map((l) => (
         <button
-          key={l} type="button" lang={l} aria-pressed={target === l}
+          key={l} type="button" lang={l} aria-pressed={lang === l} style={{ viewTransitionName: `lang-${l}` } as React.CSSProperties}
           aria-label={l === "en" ? "English" : "Русский"}
-          onClick={() => go(l)} onPointerEnter={() => l !== lang && router.prefetch(hrefFor(l))}
+          onClick={() => go(l)} onPointerEnter={() => l !== lang && router.prefetch(hrefFor(l))} onFocus={() => l !== lang && router.prefetch(hrefFor(l))}
         >
           {l.toUpperCase()}
         </button>

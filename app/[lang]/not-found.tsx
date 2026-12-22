@@ -13,7 +13,7 @@ export default function NotFound() {
           <h1 style={{ fontSize: "clamp(28px,4vw,44px)" }}>{t.h1[0]}<em>{t.h1[1]}</em>{t.h1[2]}</h1>
           <p className="lead center">{t.lead}</p>
           <div className="row">
-            <Link className="btn acc lg" href="/#stories">{t.browse} <Arrow /></Link>
+            <Link className="btn acc lg" href="/track-record">{t.browse} <Arrow /></Link>
             <Link className="btn ghost lg" href="/">{home}</Link>
           </div>
         </div>

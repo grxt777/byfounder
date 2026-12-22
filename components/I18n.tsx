@@ -4,11 +4,11 @@ import { createContext, useContext } from "react";
 import type { Dict } from "@/lib/dict";
 import { withLang, type Lang } from "@/lib/i18n";
 
-type Ctx = { lang: Lang; t: Dict["ui"] };
+type Ctx = { lang: Lang; t: Dict["ui"]; altNav: Dict["ui"]["nav"] }; // altNav: the same labels in the other language, for Fit
 const I18nContext = createContext<Ctx | null>(null);
 
-export function I18nProvider({ lang, t, children }: Ctx & { children: React.ReactNode }) {
-  return <I18nContext.Provider value={{ lang, t }}>{children}</I18nContext.Provider>;
+export function I18nProvider({ lang, t, altNav, children }: Ctx & { children: React.ReactNode }) {
+  return <I18nContext.Provider value={{ lang, t, altNav }}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n() {

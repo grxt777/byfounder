@@ -61,7 +61,7 @@ export default async function StoryPage({ params }: Props) {
       <section className="band hero-bg" style={{ paddingTop: "clamp(28px,4vw,48px)" }}>
         <div className="wrap story">
           <article>
-            <nav className="crumbs" aria-label={t.crumbs}><Link href="/#stories">{d.ui.nav.stories}</Link><span>/</span><span>{d.ui.categories[s.category]}</span></nav>
+            <nav className="crumbs" aria-label={t.crumbs}><Link href="/track-record">{d.ui.nav.record}</Link><span>/</span><span>{d.ui.categories[s.category]}</span></nav>
             <div className="who" style={{ marginBottom: 20 }}>
               <Avatar s={s} />
               <div><b>{s.name}, {s.age}</b><div className="note">{s.city} · {fill(t.published, { date: new Date(s.published).toLocaleDateString(locale(lang), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) })}</div></div>
@@ -158,7 +158,7 @@ export default async function StoryPage({ params }: Props) {
 
       <section className="band soft">
         <div className="wrap">
-          <div className="head"><h2>{t.more}</h2><Link href="/#stories" className="btn ghost sm">{t.all} <Arrow size={14} /></Link></div>
+          <div className="head"><h2>{t.more}</h2><Link href="/track-record" className="btn ghost sm">{t.all} <Arrow size={14} /></Link></div>
           <div className="list">
             {more.map((m) => (
               <Link key={m.slug} href={`/stories/${m.slug}`} className="item">

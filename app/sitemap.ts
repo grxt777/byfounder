@@ -14,7 +14,7 @@ const entries = (path: string, rest: Omit<MetadataRoute.Sitemap[number], "url">)
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["/", "/pricing", "/sponsors", "/submit"].flatMap((p) => entries(p, { changeFrequency: "weekly", priority: p === "/" ? 1 : 0.6 })),
+    ...["/", "/track-record", "/pricing", "/sponsors", "/submit"].flatMap((p) => entries(p, { changeFrequency: "weekly", priority: p === "/" ? 1 : 0.6 })),
     ...STORIES.flatMap((s) => entries(`/stories/${s.slug}`, { lastModified: s.published, changeFrequency: "monthly", priority: 0.8 })),
   ];
 }

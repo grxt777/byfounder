@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif, Playfair_Display } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { CF_ANALYTICS_TOKEN, SITE } from "@/lib/site";
 import { getDict, pageLang, type LangParams } from "@/lib/dict";
 import { LANGS, isLang } from "@/lib/i18n";
+import Fit from "@/components/Fit";
+import HeaderTone from "@/components/HeaderTone";
 import AuthLink from "@/components/AuthLink";
 import { I18nProvider, LLink as Link } from "@/components/I18n";
 import LangSwitch from "@/components/LangSwitch";
 import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
+import { MotionRoot } from "@/components/Motion";
+import Pointer from "@/components/Pointer";
 import Reveal from "@/components/Reveal";
 import "../globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
-// Instrument Serif has no Cyrillic. Not preloaded, so English pages never fetch it.
-const serifRu = Playfair_Display({ subsets: ["cyrillic"], weight: "400", style: ["italic"], variable: "--font-serif-ru", display: "swap", preload: false });
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 
@@ -36,8 +37,8 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#090a0f" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#070a12" },
   ],
 };
 
@@ -54,27 +55,31 @@ export default async function RootLayout({ children, params }: LangParams & { ch
   if (!isLang(lang)) notFound();
   const d = getDict(lang);
   const n = d.ui.nav;
-  const nav = [["/#stories", n.stories], ["/pricing", n.blueprints], ["/submit", n.submit], ["/sponsors", n.sponsor]] as const;
+  const alt = getDict(lang === "ru" ? "en" : "ru").ui.nav;
+  const navAlt = [alt.programs, alt.record, alt.playbooks, alt.community];
+  const nav = [["/#programs", n.programs], ["/track-record", n.record], ["/#playbooks", n.playbooks], ["/#community", n.community]] as const;
   return (
-    <html lang={lang === "ru" ? "ru" : "en-US"} className={`${sans.variable} ${mono.variable} ${serif.variable} ${serifRu.variable}`}>
+    <html lang={lang === "ru" ? "ru" : "en-US"} className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <I18nProvider lang={lang} t={d.ui}>
+        <I18nProvider lang={lang} t={d.ui} altNav={alt}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <header className="top">
-          <div className="wrap bar">
+          <HeaderTone />
+          <div className="wrap"><div className="bar glass">
             <Link href="/" className="logo"><Logo size={34} />ByFounder</Link>
             <nav className="nav" aria-label="Main">
-              {nav.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
+              {nav.map(([h, l], i) => <Link key={h} href={h}><Fit alt={navAlt[i]}>{l}</Fit></Link>)}
             </nav>
             <div className="actions">
               <LangSwitch />
               <AuthLink />
               <MobileMenu links={nav} />
             </div>
-          </div>
+          </div></div>
         </header>
-        <main>{children}</main>
+        <main><MotionRoot>{children}</MotionRoot></main>
         <Reveal />
+        <Pointer />
         <footer>
           <div className="wrap">
             <div className="foot">
@@ -85,10 +90,15 @@ export default async function RootLayout({ children, params }: LangParams & { ch
               <div>
                 <h4>{d.footer.product}</h4>
                 <nav aria-label={d.footer.product}>
-                  <Link href="/#stories">{n.stories}</Link>
-                  <Link href="/pricing">{n.blueprints}</Link>
+                  {nav.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
+                  <Link href="/pricing">{d.footer.pricing}</Link>
+                </nav>
+              </div>
+              <div>
+                <h4>{d.footer.more}</h4>
+                <nav aria-label={d.footer.more}>
                   <Link href="/submit">{d.footer.submit}</Link>
-                  <Link href="/sponsors">{n.sponsor}</Link>
+                  <Link href="/sponsors">{d.footer.partners}</Link>
                 </nav>
               </div>
               <div>

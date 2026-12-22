@@ -15,6 +15,10 @@ export const Stack = ({ size }: P) => <svg {...s(size)}><path d="m12 3 9 5-9 5-9
 export const Chat = ({ size }: P) => <svg {...s(size)}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /></svg>;
 export const Spark = ({ size }: P) => <svg {...s(size)}><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>;
 
+export const Video = ({ size }: P) => <svg {...s(size)}><rect x="2" y="6" width="14" height="12" rx="3" /><path d="m16 10 6-3v10l-6-3" /></svg>;
+export const Mic = ({ size }: P) => <svg {...s(size)}><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v4" /></svg>;
+export const Hash = ({ size }: P) => <svg {...s(size)}><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" /></svg>;
+
 export const Google = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
     <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z" />
