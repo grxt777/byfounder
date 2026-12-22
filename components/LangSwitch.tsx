@@ -1,8 +1,8 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect } from "react";
 import { LANGS, LANG_COOKIE, stripLang, withLang, type Lang } from "@/lib/i18n";
-import { langSwitch } from "@/lib/lang-switch";
+import { justSwitchedLang, langSwitch } from "@/lib/lang-switch";
 import { useI18n } from "./I18n";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -14,11 +14,19 @@ const hrefFor = (to: Lang) => withLang(to, stripLang(window.location.pathname)) 
 export default function LangSwitch() {
   const { lang, t } = useI18n();
   const router = useRouter();
+  const path = usePathname();
+
+  // Have the translation ready before the click, so the switch is instant on phones too.
+  useEffect(() => {
+    const id = setTimeout(() => router.prefetch(hrefFor(lang === "en" ? "ru" : "en")), 600);
+    return () => clearTimeout(id);
+  }, [router, path, lang]);
 
   // The translated page is in place: entrance animations stay finished, and the fade may start.
   useIsoLayoutEffect(() => {
+    // Also when the page came too late for the fade: the entrance must not replay.
+    if (justSwitchedLang()) document.documentElement.dataset.still = "";
     if (!langSwitch.done) return;
-    document.documentElement.dataset.still = "";
     langSwitch.done();
     langSwitch.done = null;
   }, [lang]);
