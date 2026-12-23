@@ -747,6 +747,7 @@ html[data-still] [data-reveal] { opacity: 1; animation: none; }
 }
 @media (max-width: 640px) {
   .bar { padding: 0 8px 0 14px; } .you .liq, .you .btn, .cta .liq, .cta .btn { width: 100%; }
+  .x-hero .lead { min-height: 6.2em; } .x-hero .liq { flex: 1 1 100%; } .x-hero .liq .btn { width: 100%; }
 }
 /* the smallest phones */
 @media (max-width: 359px) {
