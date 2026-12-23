@@ -16,7 +16,7 @@ export default function HeaderTone() {
     let raf = 0;
     const read = () => {
       raf = 0;
-      const y = 42;
+      const h = top.getBoundingClientRect(), y = h.top + h.height / 2;
       const over = dark.some((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
       top.dataset.scrolled = String(scrollY > 24);
       top.dataset.tone = over ? "dark" : "page";

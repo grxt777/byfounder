@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import BrandIcon from "@/components/BrandIcon";
 import Cases from "@/components/Cases";
+import CommunityPhone from "@/components/CommunityPhone";
 import Fit from "@/components/Fit";
 import { LLink as Link } from "@/components/I18n";
-import { Arrow, Chat, Check, Hash, Mic, Video } from "@/components/Icons";
+import { Arrow, Chat, Check, Mic, Video } from "@/components/Icons";
 import { LiquidLink } from "@/components/Motion";
 import type { Brand } from "@/lib/brands";
 import { getDict, pageLang, type LangParams } from "@/lib/dict";
@@ -19,11 +20,6 @@ const CURVE = "M0,560 C350,550 600,520 760,380 S930,150 975,60";
 const ROAD = "M0,92 C5,91 8,88 12.5,86 S30,72 37.5,66 S55,52 62.5,42 S80,18 87.5,12 S97,6 100,4";
 const STEPS_Y = [86, 66, 42, 12];
 
-// People in the community preview are made up; the window is labelled as a preview.
-const TEAM = ["#2563eb", "#0e7490", "#6d28d9"];
-const TIMES = ["18:02", "18:04", "18:11"];
-const Face = ({ name, hue }: { name: string; hue: string }) => <span className="face" style={{ background: `linear-gradient(145deg, color-mix(in srgb, ${hue} 60%, #fff), ${hue})` }}>{name[0]}</span>;
-
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang } = await pageLang(params);
   return { alternates: alternates(lang, "/") };
@@ -34,7 +30,6 @@ export default async function Home({ params }: LangParams) {
   const t = d.home;
   const u = t.ui;
   const alt = getDict(lang === "ru" ? "en" : "ru").home;
-  const people = [t.chat.msgs[0][0], t.chat.msgs[1][0], t.chat.typing];
   const stageUi = [
     <div key="0" className="mini-ui"><span className="ask">{Array.from({ length: 10 }, (_, i) => <i key={i} className={i < 7 ? "on" : ""} />)}</span><b className="num">7/10</b> {t.stageUi.would}</div>,
     <div key="1" className="mini-ui"><BrandIcon b="vercel" size={14} label={false} /> {t.stageUi.live}<span className="ready"><i className="dot" />{t.stageUi.ready}</span></div>,
@@ -68,7 +63,7 @@ export default async function Home({ params }: LangParams) {
           <div className="mark-p" style={{ left: "52.4%", top: "83.5%", ["--t" as string]: ".7s" }}><i /><span>{t.curve.sale}</span></div>
           <div className="mark-p" style={{ left: "76%", top: "63.3%", ["--t" as string]: "1.1s" }}><i /><span>{t.curve.k1}</span></div>
           <div className="mark-p goal-p" style={{ left: "97.5%", top: "10%", ["--t" as string]: "1.6s" }}><i /><span>{t.curve.goal}<b className="num">$10k<small>{d.story.perMonth}</small></b></span></div>
-          <div className="sale-toast" aria-hidden="true"><span><BrandIcon b="paddle" size={18} label={false} /></span><div><small>{t.curve.saleToast}</small><b className="num">+$49.00</b></div></div>
+          <div className="sale-toast" aria-hidden="true"><span><BrandIcon b="paddle" size={22} label={false} /></span><div><b>{t.curve.saleToast}</b><time>{t.curve.now}</time><p>{t.curve.saleText}</p></div></div>
         </div>
         <div className="wrap">
           <div className="stack-strip"><span>{t.stackLabel}</span><ul>{STACK.map((b) => <li key={b}><BrandIcon b={b} size={22} /></li>)}</ul></div>
@@ -186,7 +181,7 @@ export default async function Home({ params }: LangParams) {
         </div>
       </section>
 
-      <section className="band soft" id="community">
+      <section className="band soft comm" id="community">
         <div className="wrap commun">
           <div data-reveal>
             <div className="eyebrow">{t.communityEyebrow}</div>
@@ -198,34 +193,7 @@ export default async function Home({ params }: LangParams) {
               })}
             </ul>
           </div>
-          <div className="win dark" aria-hidden="true" data-reveal style={{ ["--d" as string]: 1 }}>
-            <div className="win-h">
-              <b>{t.chat.title}</b>
-              <span className="who">{TEAM.map((h, i) => <Face key={h} name={people[i]} hue={h} />)}<i className="dot" />{t.chat.online}</span>
-              <span className="tag">{t.chat.preview}</span>
-            </div>
-            <div className="win-b">
-              <div className="chans">
-                {t.chat.channels.map((c, i) => <span key={c} className={i === 1 ? "on" : ""}><Hash size={14} />{c}</span>)}
-                <span className="voice"><Video size={14} />{t.chat.voice}<em>{t.chat.live}</em></span>
-              </div>
-              <div className="msgs">
-                {t.chat.msgs.map(([who, text], i) => (
-                  <div key={text} className="msg" style={{ ["--i" as string]: i }}>
-                    <Face name={who} hue={TEAM[i % 2]} />
-                    <div><b>{who}<small className="num">{TIMES[i]}</small></b><p>{text}</p>{i === 1 && <span className="react"><i>🔥 2</i><i>💯 1</i></span>}</div>
-                  </div>
-                ))}
-                <div className="event" style={{ ["--i" as string]: 3 }}>
-                  <span className="ic"><Video size={20} /></span>
-                  <div><b>{t.chat.event}</b><small>{t.chat.eventWhen}</small><span className="who">{TEAM.map((h, i) => <Face key={h} name={people[i]} hue={h} />)}</span></div>
-                  <em><i className="dot" />{t.chat.live}</em>
-                </div>
-                <div className="typing" style={{ ["--i" as string]: 4 }}><span><i /><i /><i /></span>{t.chat.typing}</div>
-                <div className="write">{t.chat.write}<span><Arrow size={14} /></span></div>
-              </div>
-            </div>
-          </div>
+          <div data-reveal style={{ ["--d" as string]: 1 }}><CommunityPhone t={t.chat} /></div>
         </div>
       </section>
 

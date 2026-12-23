@@ -17,7 +17,8 @@ export const Spark = ({ size }: P) => <svg {...s(size)}><path d="M12 3v4M12 17v4
 
 export const Video = ({ size }: P) => <svg {...s(size)}><rect x="2" y="6" width="14" height="12" rx="3" /><path d="m16 10 6-3v10l-6-3" /></svg>;
 export const Mic = ({ size }: P) => <svg {...s(size)}><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v4" /></svg>;
-export const Hash = ({ size }: P) => <svg {...s(size)}><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" /></svg>;
+export const Bell = ({ size }: P) => <svg {...s(size)}><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9ZM10 20a2.2 2.2 0 0 0 4 0" /></svg>;
+export const Send = ({ size }: P) => <svg {...s(size)}><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" /></svg>;
 
 export const Google = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>

@@ -11,8 +11,9 @@ export default function Pointer() {
       let el = (e?.target as Element | null)?.closest?.<HTMLElement>("[data-glow], .btn.acc");
       while (e && el) {
         const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${Math.round(e.clientX - r.left)}px`);
-        el.style.setProperty("--my", `${Math.round(e.clientY - r.top)}px`);
+        const z = (el as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom || 1; // the page is zoomed on big monitors
+        el.style.setProperty("--mx", `${Math.round((e.clientX - r.left) / z)}px`);
+        el.style.setProperty("--my", `${Math.round((e.clientY - r.top) / z)}px`);
         el = el.parentElement?.closest<HTMLElement>("[data-glow]");
       }
     };
